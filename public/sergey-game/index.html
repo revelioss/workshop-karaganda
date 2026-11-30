@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#071410" />
+    <title>Сергей: Учитель айти</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/game.css" />
+  </head>
+  <body>
+    <canvas id="view" width="480" height="270"></canvas>
+    <div id="vignette" aria-hidden="true"></div>
+
+    <div id="hud" hidden>
+      <div class="hud-row">
+        <div id="hearts" class="hearts" aria-label="Здоровье"></div>
+        <div class="hud-level">
+          <div id="level-name"></div>
+          <div id="dj-badge" hidden>прыжок ×2</div>
+        </div>
+        <div class="hud-stats">
+          <span id="score"></span>
+          <span id="usb-stat"></span>
+          <span id="code-stat"></span>
+        </div>
+        <div class="hud-actions">
+          <button id="btn-mute" type="button">Звук</button>
+          <button id="btn-pause" type="button">Пауза</button>
+        </div>
+      </div>
+      <div id="bossbar" hidden>
+        <div class="boss-name">Баг-Повелитель</div>
+        <div class="track"><div id="boss-fill"></div></div>
+      </div>
+    </div>
+
+    <div id="toast" hidden></div>
+    <div id="banner" hidden>
+      <p id="banner-kicker"></p>
+      <h2 id="banner-title"></h2>
+    </div>
+
+    <div id="title" class="overlay">
+      <div class="card title-card">
+        <p class="kicker">Детская школа программирования</p>
+        <h1><span>Сергей</span></h1>
+        <p class="sub">Учитель айти</p>
+        <p class="lede">Баг-Повелитель заразил компьютеры и превратил код в монстров. Сохраните проекты и уроки учеников.</p>
+        <button id="btn-start" class="primary" type="button">Начать урок</button>
+        <ul class="hints">
+          <li><kbd>A</kbd><kbd>D</kbd> или стрелки — бег</li>
+          <li><kbd>Пробел</kbd> — прыжок, удерживайте выше</li>
+          <li><kbd>X</kbd> или <kbd>J</kbd> — стрелять кодом { }</li>
+          <li>На телефоне — кнопки внизу. Во 2 уровне откроется двойной прыжок.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="dialog" hidden>
+      <div class="bubble" id="bubble">
+        <canvas id="portrait" width="48" height="48"></canvas>
+        <div class="bubble-body">
+          <div class="who" id="dlg-who"></div>
+          <p id="dlg-text"></p>
+          <div class="next-row">
+            <span>Пробел, Enter или касание</span>
+            <button id="dlg-next" type="button">Дальше</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="pause" class="overlay" hidden>
+      <div class="card">
+        <p class="kicker">Пауза</p>
+        <h2>Урок на паузе</h2>
+        <p class="lede">Проекты никуда не денутся. Можно вернуться к последнему чекпоинту.</p>
+        <div class="btn-row">
+          <button id="btn-resume" class="primary" type="button">Дальше</button>
+          <button id="btn-pause-retry" type="button">С чекпоинта</button>
+          <button id="btn-pause-menu" type="button">В меню</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="over" class="overlay" hidden>
+      <div class="card">
+        <p class="kicker">Конец попытки</p>
+        <h2>Проекты ещё под угрозой</h2>
+        <p class="lede">Сергей выронил ноутбук. Чекпоинт помнит, где вы остановились.</p>
+        <div class="btn-row">
+          <button id="btn-retry" class="primary" type="button">С чекпоинта</button>
+          <button id="btn-menu" type="button">В меню</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="credits" class="overlay" hidden>
+      <div class="card credits-card">
+        <p class="kicker">Звонок с урока</p>
+        <h2>Школа спасена</h2>
+        <ul id="credit-list"></ul>
+        <button id="btn-again" class="primary" type="button">Ещё один урок</button>
+      </div>
+    </div>
+
+    <div id="touch" hidden>
+      <div class="pad">
+        <button type="button" data-act="left" tabindex="-1" aria-label="Влево"><i class="chev left"></i></button>
+        <button type="button" data-act="right" tabindex="-1" aria-label="Вправо"><i class="chev right"></i></button>
+      </div>
+      <p class="touch-hint">Альбомная ориентация удобнее</p>
+      <div class="pad">
+        <button type="button" class="wide" data-act="jump" tabindex="-1">Прыжок</button>
+        <button type="button" data-act="shoot" tabindex="-1" aria-label="Стрелять">{ }</button>
+      </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
